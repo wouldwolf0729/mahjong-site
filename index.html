@@ -33,11 +33,16 @@
 .table{min-height:100vh;position:relative;background:radial-gradient(ellipse at 50% 42%,#8fc6e6,#5f9cc4 55%,#3d749e);overflow:hidden;color:#fff}
 .wall{position:absolute;top:18%;width:26px;display:flex;flex-direction:column;gap:2px}.wall i{display:block;height:34px;background:linear-gradient(90deg,#e8fffb,#2aa79b);border-radius:4px;border:1px solid #177e74}
 .wall.l{left:12%}.wall.r{right:12%}
-.centerdisc{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:220px;height:220px;background:#26313d;border:4px solid #111;border-radius:16px;text-align:center;padding:14px 12px;box-shadow:0 8px 24px #0005;z-index:2}
+.centerdisc{position:absolute;left:50%;top:39%;transform:translate(-50%,-50%);width:200px;height:200px;background:#26313d;border:4px solid #111;border-radius:16px;text-align:center;padding:14px 12px;box-shadow:0 8px 24px #0005;z-index:2}
 .centerdisc .round{font-size:20px;color:#cfe6f5}.centerdisc .left{font-size:42px;line-height:1.15;color:#9fd0f2}.centerdisc .scores{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;font-size:14px;color:#f7e3a1;line-height:1.5;margin-top:6px}.centerdisc .scores span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .seat{position:absolute;text-align:center;z-index:3}.seat .av{width:72px;height:72px;border-radius:50%;border:3px solid #f7e3a1;background:linear-gradient(#ffe3ec,#bfe6f7);font-size:36px;line-height:68px;margin:auto}.seat .nm{background:#1d3550cc;padding:3px 16px;border-radius:4px;margin-top:4px}.seat.turn .av{box-shadow:0 0 0 4px #ffe36e}
-.seat.s0{left:16%;bottom:24%}.seat.s1{right:3%;top:30%}.seat.s2{left:50%;top:2%;transform:translateX(-50%)}.seat.s3{left:3%;top:30%}
-.discards{position:absolute;left:50%;top:58%;transform:translate(-50%,0);width:min(560px,60vw);display:flex;flex-wrap:wrap;gap:3px;justify-content:center;z-index:2}
+.seat.s0{left:16%;bottom:24%}.seat.s1{right:3%;top:30%}.seat.s2{left:50%;top:0;transform:translateX(-50%)}.seat.s3{left:3%;top:30%}
+.discards{position:absolute;display:flex;flex-wrap:wrap;gap:3px;justify-content:center;align-content:flex-start;z-index:2}
+.discards.d0{left:50%;top:calc(39% + 108px);transform:translateX(-50%);width:min(520px,52vw);max-height:92px;overflow:hidden}
+.discards.d2{left:50%;top:calc(39% - 184px);transform:translateX(-50%);width:min(520px,52vw);max-height:80px;overflow:hidden}
+.discards.d1{right:15%;top:36%;width:104px;max-height:190px;overflow:hidden}
+.discards.d3{left:15%;top:36%;width:104px;max-height:190px;overflow:hidden}
+.discards .tile.last{outline:3px solid #ffe36e}
 .melds{position:absolute;right:2%;bottom:23%;display:flex;gap:6px;z-index:3}
 .hand{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);display:flex;gap:3px;z-index:5;max-width:98vw}
 .tile{width:52px;height:74px;background:linear-gradient(#fff,#f4f7f2);border:2px solid #9fb8ad;border-top:6px solid #2aa79b;border-radius:7px;color:#223;font-size:24px;line-height:1.05;padding:1px;box-shadow:0 3px 5px #0004;position:relative;flex:none}.tile svg{width:100%;height:100%;display:block}
@@ -62,13 +67,17 @@
 .seat{font-size:13px;max-width:24vw}.seat .av{width:42px;height:42px;line-height:39px;font-size:22px}.seat .nm{padding:2px 8px;white-space:nowrap}.seat .tile.small{width:17px;height:24px}
 .seat.s2{left:50%;top:88px;transform:translateX(-50%)}.seat.s1{right:4px;top:35%}.seat.s3{left:4px;top:35%}.seat.s0{left:4px;bottom:138px}
 .centerdisc{width:174px;height:152px;top:40%;padding:10px 8px}.centerdisc .round{font-size:16px}.centerdisc .left{font-size:34px}.centerdisc .scores{font-size:12px;margin-top:4px}
-.discards{top:calc(40% + 84px);width:96vw;max-height:64px;overflow:hidden}.discards .tile.small{width:20px;height:28px}
+.discards .tile.small{width:20px;height:28px}
+.discards.d0{top:calc(40% + 84px);width:64vw;max-height:60px}
+.discards.d2{top:calc(40% - 148px);width:64vw;max-height:60px}
+.discards.d1{right:3px;top:calc(35% + 104px);width:68px;max-height:150px}
+.discards.d3{left:3px;top:calc(35% + 104px);width:68px;max-height:150px}
 .hand{left:0;transform:none;width:100%;flex-wrap:wrap;justify-content:center;bottom:6px;gap:2px;padding:0 4px}
 .hand .tile{width:min(50px,calc((100vw - 52px)/var(--cols,9)));height:calc(min(50px,calc((100vw - 52px)/var(--cols,9)))*1.42)}
 .actions{right:6px;bottom:138px;max-width:62vw}.actions button{padding:10px 16px;font-size:17px}
 .hintbtn{right:6px;bottom:208px;width:58px;height:58px;font-size:11px;line-height:1.25;padding:2px}
 .below{padding:10px}.chatlog{height:70px}.chatbox input{width:calc(100% - 78px);box-sizing:border-box}}
-@media(max-height:500px) and (min-width:761px){.centerdisc{width:160px;height:160px;top:42%;padding:8px}.centerdisc .left{font-size:30px}.centerdisc .scores{font-size:12px}.seat .av{width:44px;height:44px;line-height:41px;font-size:22px}.hand .tile{width:40px;height:57px}.discards{top:66%}.hintbtn{width:54px;height:54px;bottom:30%}}
+@media(max-height:500px) and (min-width:761px){.centerdisc{width:160px;height:160px;top:42%;padding:8px}.centerdisc .left{font-size:30px}.centerdisc .scores{font-size:12px}.seat .av{width:44px;height:44px;line-height:41px;font-size:22px}.hand .tile{width:40px;height:57px}.discards.d0{top:calc(42% + 88px)}.discards.d2{top:92px;max-height:44px}.hintbtn{width:54px;height:54px;bottom:30%}}
 </style></head><body><div id="app"></div>
 <script>
 /*CORE*/
@@ -186,7 +195,7 @@ function render(){let a=$('app');
 function belowHtml(){return `<div class="below"><div class="chatbox"><b>玩家聊天室</b><div class="chatlog" id="chatlog">${S.chat.map(m=>`<div>${esc(m)}</div>`).join('')}</div>
 <input id="chatin" placeholder="輸入訊息，Enter送出" onkeydown="if(event.key==='Enter')sendChat()"><button class="opt" onclick="sendChat()">送出</button></div>
 <details><summary><b>完整規則</b></summary>${rulesHtml()}</details></div>`;}
-function rulesHtml(){return `<p><b>台灣麻將</b>：16張手牌＋花牌補花，吃碰槓胡，五組＋一對。底/台照房間設定，另加基本分；台數照台數計算表：天胡32台；天聽、大四喜、字一色16台；Migi、大三元、小四喜、五暗刻、清一色、八仙過海、七搶一8台；四暗刻5台；碰碰胡、混一色、小三元4台；門清自摸3台；平胡、全求人、花槓（梅蘭竹菊或春夏秋冬一組）、三暗刻2台；莊家（胡牌或放槍）、門清、自摸、風牌（門風/圈風/三元刻子）、搶槓、獨聽（邊張/中洞/單吊）、槓上開花、海底撈月各1台。天聽/Migi要在牌桌按叫聽按鈕，叫聽後不能換牌只能打摸到的牌；加槓時別人可搶槓；八仙過海三家通賠1底8台，七搶一由拿最後一張花的人賠1底8台。結算逐台列出，起胡台數與最高台數照房間設定。</p>
+function rulesHtml(){return `<p><b>台灣麻將</b>：16張手牌＋花牌補花，吃碰槓胡，五組＋一對。底/台照房間設定，基本分是每個人一開始的分數（開局顯示，之後加減）；台數照台數計算表：天胡32台；天聽、大四喜、字一色16台；Migi、大三元、小四喜、五暗刻、清一色、八仙過海、七搶一8台；四暗刻5台；碰碰胡、混一色、小三元4台；門清自摸3台；平胡、全求人、花槓（梅蘭竹菊或春夏秋冬一組）、三暗刻2台；莊家（胡牌或放槍）、門清、自摸、風牌（門風/圈風/三元刻子）、搶槓、獨聽（邊張/中洞/單吊）、槓上開花、海底撈月各1台。天聽/Migi要在牌桌按叫聽按鈕，叫聽後不能換牌只能打摸到的牌；加槓時別人可搶槓；八仙過海三家通賠1底8台，七搶一由拿最後一張花的人賠1底8台。結算逐台列出，起胡台數與最高台數照房間設定。</p>
 <p><b>日本麻將</b>：13張（3人去掉二～八萬），吃碰槓、立直、七對、國士。計分顯示役種與翻數：立直1翻、門清自摸1翻、斷么九1翻、役牌1翻、混一色3翻、清一色6翻、七對2翻、國士13翻，寶牌每張+1翻；翻數換算點數（滿貫以上封頂簡化），起始點數與1位必要點數照設定。</p>
 <p><b>文字麻將（自訂設計）</b>：字牌為中文單字，四組三字詞語（例：日月星、天地人、山川水、風雨雪、花鳥魚）＋一對相同字胡牌；可碰相同字、吃詞語缺字。詞語表在聽牌提示可看等待字。</p>
 <p><b>英文麻將（自訂設計）</b>：A–Z字母牌，四組三字母英文單字（例：CAT、DOG、SUN、RUN）＋一對相同字母胡牌；可碰相同字母、吃單字缺字母。</p>
@@ -202,7 +211,7 @@ function showCreate(){let m=S.mode;let rows='';
  if(m==='tw'||m==='text'||m==='eng'){rows+=optRow('局數','rounds',['一局','一圈','兩圈','四圈']);
   rows+=optRow('長考時間','time',['3+5秒','5+10秒','5+20秒','60+0秒','300+0秒']);
   rows+=optRow('底分/台分','baseTai',['30/10','50/20','100/20','100/50','200/100','300/100']);
-  rows+=`<div class="setrow"><label>基本分</label><input type="number" value="${S.set.basic}" onchange="S.set.basic=+this.value" style="padding:10px;font-size:17px;width:140px"> 每局額外基本分</div>`;
+  rows+=`<div class="setrow"><label>基本分</label><input type="number" value="${S.set.basic}" onchange="S.set.basic=+this.value" style="padding:10px;font-size:17px;width:140px"> 每個人一開始的基本分數（開局就顯示）</div>`;
   rows+=optRow('胡牌限制','winLimit',['無限制','只可自摸']);rows+=optRow('起胡台數','minTai',[0,1,2,3,4]);
   rows+=optRow('最高台數','maxTai',['4','8','13','18','30','無上限']);}
  else{rows+=optRow('局數','rounds',['一局','東風','半莊']);rows+=optRow('長考時間','time',['3+5秒','5+10秒','5+20秒','60+0秒','300+0秒']);
@@ -215,7 +224,7 @@ function showCreate(){let m=S.mode;let rows='';
  <button class="opt" style="display:block;margin:0 auto 18px" onclick="document.getElementById('modal').remove()">取消</button></div>`;document.body.appendChild(d);}
 </script>
 <script>
-function newGame(){let pc=S.set.players;let scores=Array(pc).fill(S.mode==='jp'?S.set.startPts:0);
+function newGame(){let pc=S.set.players;let scores=Array(pc).fill(S.mode==='jp'?S.set.startPts:(+S.set.basic||0));
  G={mode:S.mode,set:{...S.set},pc,scores,handNo:0,dealer:0,totalHands:{'一局':1,'東風':4,'半莊':8,'一圈':4,'兩圈':8,'四圈':16}[S.set.rounds]||4,
  players:lobby.map(p=>({name:p.name,bot:p.bot}))};
  while(G.players.length<pc)G.players.push({name:'電腦'+G.players.length,bot:true});
@@ -433,10 +442,10 @@ function checkFlowerWin(){if(!G||G.mode!=='tw'||G.result)return false;
  return false;}
 function finishFlowerWin(seat,payer,name){let[base,taiP]=G.set.baseTai.split('/').map(Number);
  let cap=G.set.maxTai==='無上限'?99:+G.set.maxTai;let tai=Math.min(8,cap);
- let pts=base+tai*taiP+(+G.set.basic||0);
+ let pts=base+tai*taiP;
  if(payer===null||payer<0){G.scores=G.scores.map((s,i)=>i===seat?s+pts*(G.pc-1):s-pts);}
  else{G.scores[seat]+=pts;G.scores[payer]-=pts;}
- let detail=`${name}8台，共 ${tai} 台，${payer===null||payer<0?'三家通賠，每家':'花胡放槍，'}底${base}+${tai}×${taiP}+基本分${G.set.basic}=${pts}`;
+ let detail=`${name}8台，共 ${tai} 台，${payer===null||payer<0?'三家通賠，每家':'花胡放槍，'}底${base}+${tai}×${taiP}=${pts}`;
  G.result={winner:seat,detail};G.phase='result';G.msg=G.players[seat].name+' '+name+'！'+detail;}
 
 function finishWin(seat,from){let zimo=seat===from,detail='';
@@ -450,20 +459,20 @@ function finishWin(seat,from){let zimo=seat===from,detail='';
   let ctx=zimo?winCtx(seat,seat):{rob:!!G.robCtx};
   let r=twTai(G,seat,from,winTile,ctx);G.robCtx=false;
   let cap=G.set.maxTai==='無上限'?99:+G.set.maxTai;let tai=Math.min(r.tai,cap);
-  let pts=base+tai*taiP+(+G.set.basic||0);
+  let pts=base+tai*taiP;
   if(zimo){G.scores=G.scores.map((s,i)=>i===seat?s+pts*(G.pc-1):s-pts);}
   else{G.scores[seat]+=pts;G.scores[from]-=pts;}
-  detail=`${r.parts.map(x=>x[0]+x[1]+'台').join('・')||'基本'}，共 ${tai} 台${r.tai>tai?'（最高'+cap+'台）':''}，底${base}+${tai}×${taiP}+基本分${G.set.basic}=${pts}`;}
+  detail=`${r.parts.map(x=>x[0]+x[1]+'台').join('・')||'基本'}，共 ${tai} 台${r.tai>tai?'（最高'+cap+'台）':''}，底${base}+${tai}×${taiP}=${pts}`;}
  else{let[base,taiP]=G.set.baseTai.split('/').map(Number);let h=G.hands[seat],all=[...h,...G.melds[seat].flat()],tai=0,parts=[];
   if(G.melds[seat].length===0){tai++;parts.push('門清1台');}if(zimo){tai++;parts.push('自摸1台');}
   if(G.flowers[seat].length){tai+=G.flowers[seat].length;parts.push('花牌'+G.flowers[seat].length+'台');}
   let c=counts(all);[31,32,33].forEach(t=>{if(c[t]>=3){tai++;parts.push(tileName(G.mode,t)+'1台');}});
   if(seat===G.dealer){tai++;parts.push('莊家1台');}
   tai=Math.max(tai,G.set.minTai);let cap=G.set.maxTai==='無上限'?99:+G.set.maxTai;tai=Math.min(tai,cap);
-  let pts=base+tai*taiP+(+G.set.basic||0);
+  let pts=base+tai*taiP;
   if(zimo){G.scores=G.scores.map((s,i)=>i===seat?s+pts*(G.pc-1):s-pts);}
   else{G.scores[seat]+=pts;G.scores[from]-=pts;}
-  detail=`${parts.join('・')||'基本'}，共 ${tai} 台，底${base}+${tai}×${taiP}+基本分${G.set.basic}=${pts}`;}
+  detail=`${parts.join('・')||'基本'}，共 ${tai} 台，底${base}+${tai}×${taiP}=${pts}`;}
  G.result={winner:seat,detail};G.phase='result';G.msg=G.players[seat].name+(zimo?' 自摸！':' 胡牌！')+detail;broadcast();}
 function finishDraw(){G.result={winner:-1,detail:'流局'};G.phase='result';G.msg='流局，沒人胡牌';broadcast();}
 </script>
@@ -500,7 +509,8 @@ function tableHtml(){let v=V,me=v.mySeat,hand=v.hands[me]||[];
  ${v.players.map((p,i)=>`<div class="seat ${seatPos(i)} ${v.turn===i?'turn':''}"><div class="av">${['🦊','🐰','🐼','🦉'][i]}</div>
   <div class="nm">${esc(p.name)}${i===v.dealer?'・莊':''}${v.riichi[i]?'・立直':''}${v.declared&&v.declared[i]?'・'+(v.declared[i]==='tian'?'天聽':'Migi'):''}</div><div>${v.scores[i]}</div>
   <div>${v.melds[i].map(m=>m.map(t=>tileHtml(v.mode,t,true)).join('')).join(' ')}</div></div>`).join('')}
- <div class="discards">${v.discards.flatMap((ds,i)=>ds.map(t=>tileHtml(v.mode,t,true))).join('')}</div>
+ ${v.players.map((p,i)=>{let r=rel(i);let dc=v.pc===3?['d0','d1','d3'][r]:['d0','d1','d2','d3'][r];
+  return `<div class="discards ${dc}">${v.discards[i].map((t,j)=>tileHtml(v.mode,t,true).replace('class="tile small',`class="tile small${v.lastDiscard&&v.lastDiscard.seat===i&&j===v.discards[i].length-1?' last':''}`)).join('')}</div>`;}).join('')}
  <button class="hintbtn" onclick="S.hint=!S.hint;render()">💡<br>聽牌<br>提示</button>
  ${S.hint?`<div class="msg" style="top:auto;bottom:24%">聽：${waitsList.length?waitsList.map(t=>tileName(v.mode,t)).join('、'):'尚未聽牌'}</div>`:''}
  <div class="actions">
