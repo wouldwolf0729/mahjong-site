@@ -35,7 +35,7 @@
 .wall.l{left:12%}.wall.r{right:12%}
 .centerdisc{position:absolute;left:50%;top:39%;transform:translate(-50%,-50%);width:200px;height:200px;background:#26313d;border:4px solid #111;border-radius:16px;text-align:center;padding:14px 12px;box-shadow:0 8px 24px #0005;z-index:2}
 .centerdisc .round{font-size:20px;color:#cfe6f5}.centerdisc .left{font-size:42px;line-height:1.15;color:#9fd0f2}.centerdisc .scores{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;font-size:14px;color:#f7e3a1;line-height:1.5;margin-top:6px}.centerdisc .scores span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.seat{position:absolute;text-align:center;z-index:3}.seat .av{width:72px;height:72px;border-radius:50%;border:3px solid #f7e3a1;background:linear-gradient(#ffe3ec,#bfe6f7);font-size:36px;line-height:68px;margin:auto}.seat .nm{background:#1d3550cc;padding:3px 16px;border-radius:4px;margin-top:4px}.seat.turn .av{box-shadow:0 0 0 4px #ffe36e}
+.seat{position:absolute;text-align:center;z-index:3}.seat .av{width:72px;height:72px;border-radius:50%;border:3px solid #f7e3a1;background:linear-gradient(#ffe3ec,#bfe6f7);font-size:36px;line-height:68px;margin:auto}.seat .nm{background:#1d3550cc;padding:3px 16px;border-radius:4px;margin-top:4px}.seat.turn .av{box-shadow:0 0 0 4px #ffe36e}.seat .wind{display:inline-block;background:#f7e3a1;color:#6b4e00;border:2px solid #d9a92e;border-radius:50%;width:23px;height:23px;line-height:20px;font-weight:bold;margin-left:5px;vertical-align:-4px}
 .seat.s0{left:16%;bottom:24%}.seat.s1{right:3%;top:30%}.seat.s2{left:50%;top:0;transform:translateX(-50%)}.seat.s3{left:3%;top:30%}
 .discards{position:absolute;display:flex;flex-wrap:wrap;gap:3px;justify-content:center;align-content:flex-start;z-index:2}
 .discards.d0{left:50%;top:calc(39% + 108px);transform:translateX(-50%);width:min(520px,52vw);max-height:92px;overflow:hidden}
@@ -504,10 +504,10 @@ function tableHtml(){let v=V,me=v.mySeat,hand=v.hands[me]||[];
  <div class="smallbtns"><button onclick="showGuide()">📖</button><button onclick="showSettings()">⚙️</button><button onclick="if(confirm('確認離開房間？'))leaveRoom()">離開</button></div>
  <div class="wall l">${'<i></i>'.repeat(14)}</div><div class="wall r">${'<i></i>'.repeat(14)}</div>
  <div class="msg">${esc(v.msg||'')}</div>
- <div class="centerdisc"><div class="round">第${v.handNo+1}局 / ${v.totalHands}</div><div class="left">${v.wall}</div>
+ <div class="centerdisc"><div class="round">第${v.handNo+1}局 / ${v.totalHands}・${'東南西北'[Math.floor(v.handNo/v.pc)%4]}風圈</div><div class="left">${v.wall}</div>
  <div class="scores">${v.scores.map((s,i)=>'<span>'+esc(v.players[i].name)+' '+s+'</span>').join('')}</div></div>
  ${v.players.map((p,i)=>`<div class="seat ${seatPos(i)} ${v.turn===i?'turn':''}"><div class="av">${['🦊','🐰','🐼','🦉'][i]}</div>
-  <div class="nm">${esc(p.name)}${i===v.dealer?'・莊':''}${v.riichi[i]?'・立直':''}${v.declared&&v.declared[i]?'・'+(v.declared[i]==='tian'?'天聽':'Migi'):''}</div><div>${v.scores[i]}</div>
+  <div class="nm">${esc(p.name)}${i===v.dealer?'・莊':''}<span class="wind" title="風位">${'東南西北'[(i-v.dealer+v.pc)%v.pc]}</span>${v.riichi[i]?'・立直':''}${v.declared&&v.declared[i]?'・'+(v.declared[i]==='tian'?'天聽':'Migi'):''}</div><div>${v.scores[i]}</div>
   <div>${v.melds[i].map(m=>m.map(t=>tileHtml(v.mode,t,true)).join('')).join(' ')}</div></div>`).join('')}
  ${v.players.map((p,i)=>{let r=rel(i);let dc=v.pc===3?['d0','d1','d3'][r]:['d0','d1','d2','d3'][r];
   return `<div class="discards ${dc}">${v.discards[i].map((t,j)=>tileHtml(v.mode,t,true).replace('class="tile small',`class="tile small${v.lastDiscard&&v.lastDiscard.seat===i&&j===v.discards[i].length-1?' last':''}`)).join('')}</div>`;}).join('')}
