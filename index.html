@@ -273,7 +273,7 @@ let lastScreen='';function render(){let same=S.screen===lastScreen;let keepY=win
 function belowHtml(){return `<div class="below"><div class="chatbox"><b>玩家聊天室</b><div class="chatlog" id="chatlog">${S.chat.map(m=>`<div>${esc(m)}</div>`).join('')}</div>
 <input id="chatin" placeholder="輸入訊息，Enter送出" onkeydown="if(event.key==='Enter')sendChat()"><button class="opt" onclick="sendChat()">送出</button></div>
 <details><summary><b>完整規則</b></summary>${rulesHtml()}</details></div>`;}
-function rulesHtml(){return `<p><b>台灣麻將</b>：16張手牌＋花牌補花，吃碰槓胡，五組＋一對。底/台照房間設定，基本分是每個人一開始的分數（開局顯示，之後加減）；台數照台數計算表：天胡32台；天聽、大四喜、字一色16台；Migi、大三元、小四喜、五暗刻、清一色、八仙過海、七搶一8台；四暗刻5台；碰碰胡、混一色、小三元4台；門清自摸3台；平胡、全求人、花槓（梅蘭竹菊或春夏秋冬一組）、三暗刻2台；莊家（胡牌或放槍）、門清、自摸、風牌（門風/圈風/三元刻子）、搶槓、獨聽（邊張/中洞/單吊）、槓上開花、海底撈月各1台。天聽/Migi要在牌桌按叫聽按鈕，叫聽後不能換牌只能打摸到的牌；加槓時別人可搶槓；八仙過海三家通賠1底8台，七搶一由拿最後一張花的人賠1底8台。結算逐台列出，起胡台數與最高台數照房間設定。</p>
+function rulesHtml(){return `<p><b>台灣麻將</b>：16張手牌＋花牌補花，吃碰槓胡，五組＋一對。底/台照房間設定，基本分是每個人一開始的分數（開局顯示，之後加減）；台數照台數計算表：天胡32台；天聽、大四喜、字一色16台；Migi、大三元、小四喜、五暗刻、清一色、八仙過海、七搶一8台；四暗刻5台；碰碰胡、混一色、小三元4台；門清自摸3台；平胡、全求人、花槓（梅蘭竹菊或春夏秋冬一組）、三暗刻2台；莊家（胡牌或放槍）、門清、自摸、風牌（無花：東南西北中發白刻子各1台；有花：自己風位刻子1台、正花1台）、搶槓、獨聽（邊張/中洞/單吊）、槓上開花、海底撈月各1台。天聽/Migi要在牌桌按叫聽按鈕，叫聽後不能換牌只能打摸到的牌；加槓時別人可搶槓；八仙過海三家通賠1底8台，七搶一由拿最後一張花的人賠1底8台。結算逐台列出，起胡台數與最高台數照房間設定。</p>
 <p><b>日本麻將</b>：13張（3人去掉二～八萬），吃碰槓、立直、七對、國士。計分顯示役種與翻數：立直1翻、門清自摸1翻、斷么九1翻、役牌1翻、混一色3翻、清一色6翻、七對2翻、國士13翻，寶牌每張+1翻；翻數換算點數（滿貫以上封頂簡化），起始點數與1位必要點數照設定。</p>
 <p><b>文字麻將（自訂設計）</b>：字牌為中文單字，四組三字詞語（例：日月星、天地人、山川水、風雨雪、花鳥魚）＋一對相同字胡牌；可碰相同字、吃詞語缺字。詞語表在聽牌提示可看等待字。</p>
 <p><b>英文麻將（自訂設計）</b>：A–Z字母牌，四組三字母英文單字（例：CAT、DOG、SUN、RUN）＋一對相同字母胡牌；可碰相同字母、吃單字缺字母。</p>
@@ -502,10 +502,11 @@ function twTai(v,seat,from,winTile,ctx){ctx=ctx||{};let zimo=seat===from;
   else if(!zimo&&from===v.dealer)add('莊家（放槍）',1);
   [31,32,33].forEach(t=>{if(tripSet.has(t))add(tileName('tw',t),1);});
   let seatWind=27+((seat-v.dealer+v.pc)%v.pc);
-  let roundWind=27+(Math.floor(v.handNo/v.pc)%4);
-  if(tripSet.has(seatWind)&&!bigFour)add('門風'+tileName('tw',seatWind),1);
-  if(tripSet.has(roundWind)&&roundWind!==seatWind)add('圈風'+tileName('tw',roundWind),1);
-  if(tripSet.has(roundWind)&&roundWind===seatWind&&!bigFour)add('圈風'+tileName('tw',roundWind),1);
+  if(v.set&&v.set.flower==='無花'){[27,28,29,30].forEach(t=>{if(tripSet.has(t)&&!(bigFour&&t===seatWind))add('風牌'+tileName('tw',t),1);});}
+  else{if(tripSet.has(seatWind)&&!bigFour)add('門風'+tileName('tw',seatWind),1);
+   let seatIdx=(seat-v.dealer+v.pc)%v.pc;
+   let zheng=flowers.filter(f=>(f-100)%4===seatIdx).length;
+   if(zheng)add('正花',zheng);}
   if(ctx.rob)add('搶槓',1);
   if(singleWait)add('獨聽',1);
   if(zimo&&(ctx.kongDraw||ctx.flowerDraw))add('槓上開花',1);
