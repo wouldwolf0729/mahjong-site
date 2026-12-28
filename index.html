@@ -81,24 +81,27 @@
 .table{height:100dvh;min-height:100dvh}
 .topbar{left:6px;top:6px;padding:6px 8px;font-size:12px;line-height:1.35}
 .smallbtns{right:6px;top:6px}.smallbtns button{padding:6px 8px;font-size:13px}
-.msg{left:150px;top:56px;transform:none;font-size:13px;padding:5px 12px;white-space:nowrap}
-.seat{font-size:13px}.seat .av{width:40px;height:40px;line-height:37px;font-size:21px}.seat .nm{padding:2px 8px;white-space:nowrap}.seat .tile.small{width:17px;height:24px}
-.seat.s2{top:2px}.seat.s2 .sc{display:none}.seat.s1{right:6px;top:24%}.seat.s3{left:6px;top:24%}.seat.s0{left:8px;bottom:76px}
-.centerdisc{width:150px;height:138px;top:44%;padding:8px}.centerdisc .round{font-size:14px}.centerdisc .left{font-size:30px}.centerdisc .scores{font-size:11px;margin-top:2px}
-.discards .tile.small{width:21px;height:29px}
-.discards.d2{top:70px;width:46vw;max-height:32px}
-.discards.d0{top:calc(44% + 76px);width:46vw;max-height:64px}
-.discards.d1{right:16%;top:25%;width:76px;max-height:130px}
-.discards.d3{left:16%;top:25%;width:76px;max-height:130px}
-.wall{top:20%}.wall i{height:22px}.wall.l{left:13%}.wall.r{right:13%}
+.msg{left:138px;top:48px;transform:none;font-size:13px;padding:5px 12px;white-space:nowrap}
+.seat{font-size:12px}.seat .av{width:34px;height:34px;line-height:31px;font-size:18px}.seat .nm{padding:1px 6px;white-space:nowrap}.seat .wind{width:19px;height:19px;line-height:16px;font-size:12px}.seat .tile.small{width:17px;height:24px}
+.seat.s2{top:2px}.seat.s2 .sc{display:none}.seat.s1{right:6px;top:20%}.seat.s3{left:6px;top:20%}.seat.s0{left:6px;bottom:64px}
+.centerdisc{width:138px;height:124px;top:42%;padding:6px}.centerdisc .round{font-size:13px}.centerdisc .left{font-size:27px}.centerdisc .scores{font-size:11px;margin-top:1px;line-height:1.35}
+.discards .tile.small{width:19px;height:26px}
+.discards.d2{top:60px;width:46vw;max-height:29px}
+.discards.d0{top:calc(42% + 68px);width:46vw;max-height:58px}
+.discards.d1{right:13%;top:22%;width:70px;max-height:120px}
+.discards.d3{left:13%;top:22%;width:70px;max-height:120px}
+.wall{display:none}
 .hand{left:50%;transform:translateX(-50%);width:auto;flex-wrap:nowrap;bottom:4px;gap:2px;padding:0}
-.hand .tile{width:min(46px,calc((100vw - 36px)/17));height:calc(min(46px,calc((100vw - 36px)/17))*1.42)}
-.actions{right:6px;bottom:74px;max-width:40vw}.actions button{padding:9px 15px;font-size:16px}
-.hintbtn{right:8px;bottom:132px;width:50px;height:50px;font-size:11px;line-height:1.25;padding:2px}
-.melds{bottom:76px}
+.hand .tile{width:min(43px,calc((100vw - 30px)/17));height:calc(min(43px,calc((100vw - 30px)/17))*1.42)}
+.actions{right:6px;bottom:66px;max-width:40vw}.actions button{padding:8px 14px;font-size:15px}
+.hintbtn{right:8px;bottom:116px;width:46px;height:46px;font-size:11px;line-height:1.25;padding:2px}
+.melds{bottom:66px}
 .menu{top:24%}.modes{top:70px;gap:10px}.mode b{width:40px;height:50px;line-height:46px}.nick{top:8px}
 .below{padding:10px}.chatlog{height:64px}}
 #rotateTip{display:none}
+.modal{position:fixed;inset:0;z-index:9000;background:#10203399;display:flex;align-items:center;justify-content:center;padding:18px}
+.modal .box{background:#fff;color:#234;border-radius:16px;max-width:640px;width:100%;max-height:86dvh;overflow:auto;padding:20px;font-size:16px;line-height:1.65}
+.modal .box h3{margin:0 0 10px;font-size:22px}.modal .close{display:block;margin:16px auto 0;background:linear-gradient(#fff3c4,#f2c94c);border:2px solid #fff;border-radius:12px;padding:10px 34px;font-size:17px;color:#6b4e00}
 @media(max-width:600px) and (orientation:portrait){
 #rotateTip{display:flex;position:fixed;inset:0;z-index:9999;background:linear-gradient(#8fc6e6,#3d749e);color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px}
 #rotateTip .ph{font-size:76px;animation:rot 1.6s ease-in-out infinite}
@@ -198,7 +201,7 @@ function streetSvg(){return `<svg viewBox="0 0 1200 700" preserveAspectRatio="xM
 <g><rect x="430" y="120" width="330" height="300" fill="#e8f2f8"/><polygon points="410,130 595,40 780,130" fill="#7a9bb5"/><rect x="500" y="190" width="70" height="90" fill="#9fc7e8"/><rect x="620" y="190" width="70" height="90" fill="#9fc7e8"/><rect x="380" y="330" width="430" height="180" fill="#d9eaf4"/><polygon points="360,340 595,260 830,340" fill="#5b84a3"/></g>
 <rect y="510" width="1200" height="190" fill="#a8c8dc"/><polygon points="300,700 560,510 760,510 1050,700" fill="#cfe2ee"/></svg>`;}
 function girlSvg(){return `<svg class="girl" viewBox="0 0 300 560"><ellipse cx="150" cy="120" rx="78" ry="92" fill="#e8ecf5"/><circle cx="150" cy="130" r="58" fill="#ffe3d6"/><path d="M92 130 Q90 40 150 38 Q215 42 208 135 Q190 82 150 84 Q112 84 92 130" fill="#dfe6f2"/><circle cx="128" cy="132" r="7" fill="#4a7fb5"/><circle cx="172" cy="132" r="7" fill="#4a7fb5"/><path d="M138 162 Q150 170 162 162" stroke="#c97" fill="none" stroke-width="3"/><path d="M92 210 Q150 185 208 210 L228 390 L72 390Z" fill="#f4f7fb" stroke="#b9c9d4"/><path d="M150 205 L150 390" stroke="#334" stroke-width="5"/><rect x="196" y="360" width="78" height="92" rx="36" fill="#26313d"/><circle cx="232" cy="405" r="18" fill="#57b6e6"/><path d="M105 390 L92 540 M195 390 L210 540" stroke="#ffe3d6" stroke-width="34" stroke-linecap="round"/></svg>`;}
-function render(){let a=$('app');
+let lastScreen='';function render(){if(S.screen!==lastScreen){lastScreen=S.screen;if(S.screen==='game')setTimeout(()=>window.scrollTo(0,0),30);}let a=$('app');
  if(S.screen==='cover'){a.innerHTML=`<div class="cover"><div class="street">${streetSvg()}</div>${girlSvg()}
  <div class="logo">🕊 麻將</div><div class="icons"><button onclick="showGuide()" title="玩法指南">📖</button><button onclick="showSettings()" title="設定">⚙️</button></div>
  <div class="modes">${Object.entries(MODES).map(([k,m])=>`<button class="mode ${S.mode===k?'on':''}" onclick="S.mode='${k}';render()"><b>${m.icon}</b>${m.name}</button>`).join('')}</div>
@@ -229,8 +232,10 @@ function rulesHtml(){return `<p><b>台灣麻將</b>：16張手牌＋花牌補花
 <p><b>文字麻將（自訂設計）</b>：字牌為中文單字，四組三字詞語（例：日月星、天地人、山川水、風雨雪、花鳥魚）＋一對相同字胡牌；可碰相同字、吃詞語缺字。詞語表在聽牌提示可看等待字。</p>
 <p><b>英文麻將（自訂設計）</b>：A–Z字母牌，四組三字母英文單字（例：CAT、DOG、SUN、RUN）＋一對相同字母胡牌；可碰相同字母、吃單字缺字母。</p>
 <p>共同：友人房房號加入免帳號，空位電腦補，聊天室在下方。切背景回前景會自動重連同一房號；手機系統若凍結頁面，背景期間不能保證連著。</p>`;}
-function showGuide(){alert('玩法：左邊選台灣/日本/文字/英文麻將，右邊友人場建立或加入房間，空位由電腦補。完整規則在遊戲畫面最下面。');}
-function showSettings(){alert('設定：暱稱在封面右上；房間設定（局數、長考、底台、電腦難度）在創建房間時選。');}
+function showModal(title,html){closeModal();let d=document.createElement('div');d.className='modal';d.id='modal';d.innerHTML=`<div class="box"><h3>${title}</h3>${html}<button class="close" onclick="closeModal()">關閉</button></div>`;d.onclick=e=>{if(e.target===d)closeModal();};document.body.appendChild(d);}
+function closeModal(){let d=document.getElementById('modal');if(d)d.remove();}
+function showGuide(){showModal('📖 玩法指南','<p>左邊選台灣／日本／文字／英文麻將，右邊友人場建立或加入房間，空位由電腦補。手機版只允許橫式。</p>'+rulesHtml());}
+function showSettings(){showModal('⚙️ 設定',`<p>暱稱：${esc(S.nick||'玩家')}（在封面右上改）</p><p>目前設定：${S.set.players}人・${S.set.rounds}・底台 ${S.set.baseTai}・基本分 ${S.set.basic}・電腦 ${S.set.bot}</p><p>局數、長考、底台、基本分、電腦難度，在創建房間時選。</p>`);}
 function saveNick(){let n=$('nick');if(n){S.nick=n.value.trim()||'玩家';localStorage.setItem('mj-nick',S.nick);}}
 function goFriend(){saveNick();S.screen='friend';render();}
 function keyIn(n){if(S.joinCode.length<6)S.joinCode+=n;render();}
