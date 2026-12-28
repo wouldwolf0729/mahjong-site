@@ -82,7 +82,12 @@
 .discards.d1{left:calc(50% + 65px);top:42%;transform:translateY(-50%) rotate(-90deg);max-height:114px;overflow:hidden}
 .discards.d3{left:calc(50% - 233px);top:42%;transform:translateY(-50%) rotate(90deg);max-height:114px;overflow:hidden}
 .discards .tile.last{outline:3px solid #ffe36e}
-.melds{position:absolute;right:2%;bottom:23%;display:flex;gap:6px;z-index:3}
+.meldzone{position:absolute;display:flex;gap:8px;z-index:3;flex-wrap:wrap}
+.meldzone .grp{display:flex;gap:1px}
+.meldzone.m0{right:9%;bottom:16%;max-width:36vw;justify-content:flex-end}
+.meldzone.m1{right:1.5%;top:47%;max-width:24vw;justify-content:flex-end}
+.meldzone.m2{left:17%;top:2.5%;max-width:36vw;transform:rotate(180deg)}
+.meldzone.m3{left:1.5%;top:47%;max-width:24vw}
 .hand{position:absolute;left:50%;bottom:2.5%;transform:translateX(-50%);display:flex;gap:3px;z-index:5;max-width:98vw;perspective:700px}.hand .tile{transform:rotateX(10deg);transform-origin:50% 100%}.hand .tile.sel{transform:rotateX(10deg) translateY(-14px)}.hand .drawn{margin-left:20px;display:flex}
 .tile{width:52px;height:74px;background:linear-gradient(160deg,#fff 55%,#eef3ec);border:2px solid #9fb8ad;border-top:6px solid #2aa79b;border-radius:7px;color:#223;font-size:24px;line-height:1.05;padding:1px;box-shadow:0 5px 0 #1e8a7d,0 8px 0 #14655a,0 12px 14px #0006;position:relative;flex:none}.tile svg{width:100%;height:100%;display:block}
 .tile.small{width:30px;height:42px;font-size:15px;border-top-width:4px;box-shadow:0 3px 0 #1e8a7d,0 5px 0 #14655a,0 8px 9px #0005}.tile.sel{transform:translateY(-14px);outline:3px solid #ffe36e}
@@ -134,7 +139,7 @@
 .hand .tile{width:min(43px,calc((100vw - 30px)/17));height:calc(min(43px,calc((100vw - 30px)/17))*1.42)}
 .actions{right:6px;bottom:66px;max-width:40vw}.actions button{padding:8px 14px;font-size:15px}
 .hintbtn{right:8px;bottom:116px;width:46px;height:46px;font-size:11px;line-height:1.25;padding:2px}
-.melds{bottom:66px}
+.meldzone.m0{bottom:27%;right:10%}.meldzone.m1{top:45%}.meldzone.m3{top:45%}.meldzone.m2{top:1.5%;left:15%}
 .menu{top:24%}.modes{top:70px;gap:10px}.mode b{width:40px;height:50px;line-height:46px}.nick{top:8px}
 .below{padding:10px}.chatlog{height:64px}}
 #rotateTip{display:none}
@@ -602,7 +607,10 @@ function tableHtml(){let v=V,me=v.mySeat,hand=v.hands[me]||[];
   <div class="ccircle"><div class="round">${'東南西北'[Math.floor(v.handNo/v.pc)%4]}${'一二三四'[v.handNo%v.pc]}局</div><div class="left">${v.wall}</div></div></div>`;})()}
  ${v.players.map((p,i)=>`<div class="seat ${seatPos(i)} ${v.turn===i?'turn':''}"><div class="av">${['🦊','🐰','🐼','🦉'][i]}</div>
   <div class="nm">${esc(p.name)}${i===v.dealer?'・莊':''}<span class="wind" title="風位">${'東南西北'[(i-v.dealer+v.pc)%v.pc]}</span>${v.riichi[i]?'・立直':''}${v.declared&&v.declared[i]?'・'+(v.declared[i]==='tian'?'天聽':'Migi'):''}</div><div>${v.scores[i]}</div>
-  <div>${v.melds[i].map(m=>m.map(t=>tileHtml(v.mode,t,true)).join('')).join(' ')}</div></div>`).join('')}
+  </div>`).join('')}
+ ${v.players.map((p,i)=>{let r=rel(i);let mc=v.pc===3?['m0','m1','m3'][r]:['m0','m1','m2','m3'][r];
+  if(!v.melds[i].length&&!(v.flowers&&v.flowers[i].length))return '';
+  return `<div class="meldzone ${mc}">${v.flowers&&v.flowers[i].length?`<span class="grp">${v.flowers[i].map(t=>tileHtml(v.mode,t,true)).join('')}</span>`:''}${v.melds[i].map(m=>`<span class="grp">${m.map(t=>tileHtml(v.mode,t,true)).join('')}</span>`).join('')}</div>`;}).join('')}
  ${v.players.map((p,i)=>{let r=rel(i);let dc=v.pc===3?['d0','d1','d3'][r]:['d0','d1','d2','d3'][r];
   return `<div class="discards ${dc}">${v.discards[i].map((t,j)=>tileHtml(v.mode,t,true).replace('class="tile small',`class="tile small${v.lastDiscard&&v.lastDiscard.seat===i&&j===v.discards[i].length-1?' last':''}`)).join('')}</div>`;}).join('')}
  <button class="hintbtn" onclick="S.hint=!S.hint;render()">💡<br>聽牌<br>提示</button>
