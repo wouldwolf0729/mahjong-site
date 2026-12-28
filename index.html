@@ -201,7 +201,7 @@ function streetSvg(){return `<svg viewBox="0 0 1200 700" preserveAspectRatio="xM
 <g><rect x="430" y="120" width="330" height="300" fill="#e8f2f8"/><polygon points="410,130 595,40 780,130" fill="#7a9bb5"/><rect x="500" y="190" width="70" height="90" fill="#9fc7e8"/><rect x="620" y="190" width="70" height="90" fill="#9fc7e8"/><rect x="380" y="330" width="430" height="180" fill="#d9eaf4"/><polygon points="360,340 595,260 830,340" fill="#5b84a3"/></g>
 <rect y="510" width="1200" height="190" fill="#a8c8dc"/><polygon points="300,700 560,510 760,510 1050,700" fill="#cfe2ee"/></svg>`;}
 function girlSvg(){return `<svg class="girl" viewBox="0 0 300 560"><ellipse cx="150" cy="120" rx="78" ry="92" fill="#e8ecf5"/><circle cx="150" cy="130" r="58" fill="#ffe3d6"/><path d="M92 130 Q90 40 150 38 Q215 42 208 135 Q190 82 150 84 Q112 84 92 130" fill="#dfe6f2"/><circle cx="128" cy="132" r="7" fill="#4a7fb5"/><circle cx="172" cy="132" r="7" fill="#4a7fb5"/><path d="M138 162 Q150 170 162 162" stroke="#c97" fill="none" stroke-width="3"/><path d="M92 210 Q150 185 208 210 L228 390 L72 390Z" fill="#f4f7fb" stroke="#b9c9d4"/><path d="M150 205 L150 390" stroke="#334" stroke-width="5"/><rect x="196" y="360" width="78" height="92" rx="36" fill="#26313d"/><circle cx="232" cy="405" r="18" fill="#57b6e6"/><path d="M105 390 L92 540 M195 390 L210 540" stroke="#ffe3d6" stroke-width="34" stroke-linecap="round"/></svg>`;}
-let lastScreen='';function render(){if(S.screen!==lastScreen){lastScreen=S.screen;if(S.screen==='game')setTimeout(()=>window.scrollTo(0,0),30);}let a=$('app');
+let lastScreen='';function render(){let same=S.screen===lastScreen;let keepY=window.scrollY;if(!same){lastScreen=S.screen;if(S.screen==='game')setTimeout(()=>window.scrollTo(0,0),30);}let a=$('app');
  if(S.screen==='cover'){a.innerHTML=`<div class="cover"><div class="street">${streetSvg()}</div>${girlSvg()}
  <div class="logo">🕊 麻將</div><div class="icons"><button onclick="showGuide()" title="玩法指南">📖</button><button onclick="showSettings()" title="設定">⚙️</button></div>
  <div class="modes">${Object.entries(MODES).map(([k,m])=>`<button class="mode ${S.mode===k?'on':''}" onclick="S.mode='${k}';render()"><b>${m.icon}</b>${m.name}</button>`).join('')}</div>
@@ -223,6 +223,7 @@ let lastScreen='';function render(){if(S.screen!==lastScreen){lastScreen=S.scree
  <button class="createb" onclick="toggleReady()">${readySet.has(mySeat)?'取消準備':'準備'}</button>
  <p>全真人準備好、坐滿（含電腦補位）就開始。房主頁面要保持開啟。</p></div>${belowHtml()}</div>`;}
  else if(S.screen==='game'&&V){a.innerHTML=tableHtml()+belowHtml();}
+ if(same&&Math.abs(window.scrollY-keepY)>2)window.scrollTo(0,keepY);
 }
 function belowHtml(){return `<div class="below"><div class="chatbox"><b>玩家聊天室</b><div class="chatlog" id="chatlog">${S.chat.map(m=>`<div>${esc(m)}</div>`).join('')}</div>
 <input id="chatin" placeholder="輸入訊息，Enter送出" onkeydown="if(event.key==='Enter')sendChat()"><button class="opt" onclick="sendChat()">送出</button></div>
@@ -240,7 +241,7 @@ function saveNick(){let n=$('nick');if(n){S.nick=n.value.trim()||'玩家';localS
 function goFriend(){saveNick();S.screen='friend';render();}
 function keyIn(n){if(S.joinCode.length<6)S.joinCode+=n;render();}
 function optRow(label,key,opts){return `<div class="setrow"><label>${label}</label>${opts.map(o=>`<button class="opt ${String(S.set[key])===String(o)?'on':''}" onclick="S.set.${key}=${typeof o==='number'?o:`'${o}'`};showCreate()">${o}</button>`).join('')}</div>`;}
-function showCreate(){let m=S.mode;let rows='';
+function showCreate(){let old=document.querySelector('#modal .panel');let keepY=old?old.scrollTop:0;let m=S.mode;let rows='';
  rows+=optRow('模式選擇','players',[4,3]);
  if(m==='tw'||m==='text'||m==='eng'){rows+=optRow('局數','rounds',['一局','一圈','兩圈','四圈']);
   rows+=optRow('長考時間','time',['3+5秒','5+10秒','5+20秒','60+0秒','300+0秒']);
@@ -255,7 +256,7 @@ function showCreate(){let m=S.mode;let rows='';
  rows+=optRow('電腦','bot',['簡單','困難']);
  let d=document.createElement('div');d.className='modal';d.id='modal';d.innerHTML=`<div class="panel"><h2>創建房間-${MODES[m].name}</h2>${rows}
  <button class="createb" onclick="document.getElementById('modal').remove();createRoom()">創建</button>
- <button class="opt" style="display:block;margin:0 auto 18px" onclick="document.getElementById('modal').remove()">取消</button></div>`;document.body.appendChild(d);}
+ <button class="opt" style="display:block;margin:0 auto 18px" onclick="document.getElementById('modal').remove()">取消</button></div>`;let ex=document.getElementById('modal');if(ex)ex.remove();document.body.appendChild(d);d.querySelector('.panel').scrollTop=keepY;}
 </script>
 <script>
 function newGame(){let pc=S.set.players;let scores=Array(pc).fill(S.mode==='jp'?S.set.startPts:(+S.set.basic||0));
