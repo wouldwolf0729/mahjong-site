@@ -168,9 +168,9 @@ const PHRASES=['日月星', '天地人', '山川水', '風雨雪', '花鳥魚', 
 const TEXTCHARS=[...new Set(PHRASES.join(''))];
 function tileTypes(mode){if(mode==='eng')return 26;if(mode==='text')return TEXTCHARS.length;return 34;}
 function seqStart(mode,t){ if(mode==='eng')return t<=23; if(t>=27)return false; return t%9<=6;}
-function buildWall(mode,players){let w=[];let n=tileTypes(mode);
+function buildWall(mode,players,flower){let w=[];let n=tileTypes(mode);
  for(let t=0;t<n;t++){if(mode==='jp'&&players===3&&t>=1&&t<=7)continue;for(let i=0;i<4;i++)w.push(t);}
- if(mode==='tw')for(let f=0;f<8;f++)w.push(100+f);
+ if(mode==='tw'&&flower!=='無花')for(let f=0;f<8;f++)w.push(100+f);
  for(let i=w.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[w[i],w[j]]=[w[j],w[i]];}return w;}
 function counts(hand){let c={};hand.forEach(t=>c[t]=(c[t]||0)+1);return c;}
 function canSets(mode,c,sets){ if(sets===0)return Object.values(c).every(v=>v===0);
@@ -206,7 +206,7 @@ function botDiscard(mode,hand,meldCount,hard){let best=null,bs=-1e9;let uniq=[..
 </script>
 <script>
 let S={screen:'cover',mode:'tw',nick:localStorage.getItem('mj-nick')||'',code:'',joinCode:'',sel:null,chat:[],hint:false,
-set:{players:4,rounds:'一圈',time:'5+20秒',baseTai:'100/20',basic:0,winLimit:'無限制',minTai:0,maxTai:'無上限',bot:'簡單',startPts:25000,needPts:30000}};
+set:{players:4,rounds:'一圈',time:'5+20秒',baseTai:'100/20',basic:0,winLimit:'無限制',minTai:0,maxTai:'無上限',bot:'簡單',flower:'無花',startPts:25000,needPts:30000}};
 let peer=null,conns={},hostConn=null,isHost=false,mySeat=0,roomCode='',G=null,V=null,readySet=new Set(),lobby=[],restoring=false,leaving=false,joinGen=0,joinTimer=null;
 const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function tileName(mode,t){if(t>=100)return '梅蘭竹菊春夏秋冬'[t-100]+'花';if(mode==='eng')return String.fromCharCode(65+t);if(mode==='text')return TEXTCHARS[t];
@@ -292,6 +292,7 @@ function showCreate(){let old=document.querySelector('#modal .panel');let keepY=
   rows+=optRow('長考時間','time',['3+5秒','5+10秒','5+20秒','60+0秒','300+0秒']);
   rows+=optRow('底分/台分','baseTai',['30/10','50/20','100/20','100/50','200/100','300/100']);
   rows+=`<div class="setrow"><label>基本分</label><input type="number" value="${S.set.basic}" onchange="S.set.basic=+this.value" style="padding:10px;font-size:17px;width:140px"> 每個人一開始的基本分數（開局就顯示）</div>`;
+  if(m==='tw')rows+=optRow('花牌','flower',['有花','無花']);
   rows+=optRow('胡牌限制','winLimit',['無限制','只可自摸']);rows+=optRow('起胡台數','minTai',[0,1,2,3,4]);
   rows+=optRow('最高台數','maxTai',['4','8','13','18','30','無上限']);}
  else{rows+=optRow('局數','rounds',['一局','東風','半莊']);rows+=optRow('長考時間','time',['3+5秒','5+10秒','5+20秒','60+0秒','300+0秒']);
@@ -309,7 +310,7 @@ function newGame(){let pc=S.set.players;let scores=Array(pc).fill(S.mode==='jp'?
  players:lobby.map(p=>({name:p.name,bot:p.bot}))};
  while(G.players.length<pc)G.players.push({name:'電腦'+G.players.length,bot:true});
  startHand();}
-function startHand(){let pc=G.pc;G.wall=buildWall(G.mode,pc);G.dora=G.mode==='jp'?G.wall.pop():null;
+function startHand(){let pc=G.pc;G.wall=buildWall(G.mode,pc,G.set.flower);G.dora=G.mode==='jp'?G.wall.pop():null;
  G.hands=Array.from({length:pc},()=>[]);G.melds=Array.from({length:pc},()=>[]);G.discards=Array.from({length:pc},()=>[]);
  G.flowers=Array.from({length:pc},()=>[]);G.riichi=Array(pc).fill(false);G.turn=G.dealer;G.phase='draw';G.lastDiscard=null;G.msg='第'+(G.handNo+1)+'局，莊家先摸';G.result=null;
  G.meldKinds=Array.from({length:pc},()=>[]);G.declared=Array(pc).fill(null);G.declarePending=Array(pc).fill(false);
@@ -668,7 +669,7 @@ function checkStart(){if(isHost&&lobby.every(p=>p.ready)){S.screen='game';newGam
 function kick(i){let c=conns[i];if(c){try{c.send({type:'reject',msg:'你被房主移出房間'})}catch(e){}setTimeout(()=>{try{c.close()}catch(e){}},300);}
  let nc={};Object.entries(conns).forEach(([s,x])=>{s=+s;if(s===i)return;let ns=s>i?s-1:s;nc[ns]=x;x._seat=ns;});conns=nc;
  lobby.splice(i,1);syncLobby();}
-function joinRoom(attempt,isRestore){saveNick();attempt=attempt||1;
+function joinRoom(attempt,isRestore){if(!isRestore)saveNick();attempt=attempt||1;
  if(!isRestore){clearRestore();leaving=false;restoring=false;}
  isHost=false;let gen=++joinGen;
  if(joinTimer){clearTimeout(joinTimer);joinTimer=null;}
