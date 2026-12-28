@@ -37,8 +37,24 @@
 .resultScr .rscores{position:absolute;left:5%;bottom:24%;font-size:17px;color:#cfe6f5;line-height:1.55;text-shadow:0 2px 4px #000}
 .resultScr .rbtns{position:absolute;right:4%;bottom:4%;display:flex;gap:10px;z-index:3}
 .resultScr .rbtns button{background:linear-gradient(#a8d4f5,#6ea8d8);border:2px solid #fff;border-radius:12px;padding:12px 30px;font-size:19px;color:#173a56}
-.resultScr .rtitle{position:absolute;left:74%;top:4%;transform:translateX(-50%);font-size:clamp(26px,6dvh,44px);font-weight:bold;color:#ffb36e;text-shadow:0 3px 10px #000}
-@media(max-height:500px) and (orientation:landscape){.resultScr .rhand .tile{width:34px;height:48px}.resultScr .ryaku{top:27%;gap:6px}.resultScr .ryaku div{font-size:15px;padding:5px 11px}.resultScr .rscores{left:48%;top:30%;bottom:auto;font-size:14px;line-height:1.5}.resultScr .rname{font-size:18px;padding:6px 18px;bottom:25%}.resultScr .rgirl{height:80dvh;right:5%}.resultScr .rbig{left:34%;bottom:9%}.resultScr .rbtns button{padding:9px 18px;font-size:16px}}
+.resultScr .rtitle{position:absolute;left:74%;top:4%;transform:translateX(-50%);font-size:clamp(26px,6dvh,44px);font-weight:bold;color:#ffb36e;text-shadow:0 3px 10px #000;animation:huPop .7s ease-out}
+@keyframes huPop{0%{transform:translateX(-50%) scale(3.2);opacity:0}55%{transform:translateX(-50%) scale(1.15);opacity:1}100%{transform:translateX(-50%) scale(1)}}
+.resultScr .ryaku div{animation:slideIn .45s ease-out both}
+.resultScr .ryaku div:nth-child(2){animation-delay:.55s}.resultScr .ryaku div:nth-child(3){animation-delay:1.1s}.resultScr .ryaku div:nth-child(4){animation-delay:1.65s}.resultScr .ryaku div:nth-child(5){animation-delay:2.2s}.resultScr .ryaku div:nth-child(6){animation-delay:2.75s}.resultScr .ryaku div:nth-child(7){animation-delay:3.3s}.resultScr .ryaku div:nth-child(8){animation-delay:3.85s}
+@keyframes slideIn{from{transform:translateX(-46px);opacity:0}to{transform:none;opacity:1}}
+.resultScr .rpts,.resultScr .rbig{animation:popIn .55s ease-out 2.5s both}
+@keyframes popIn{0%{transform:scale(2.4);opacity:0}100%{transform:scale(1);opacity:1}}
+.scoreScr{position:fixed;inset:0;z-index:9500;background:radial-gradient(ellipse at 50% 45%,#33506e,#16222f 80%);color:#fff;overflow:hidden}
+.scoreScr .scard{position:absolute;width:min(330px,38vw);background:linear-gradient(90deg,#7fb6e6,#4a7fb5);border:2px solid #d9a92e;border-radius:16px;padding:12px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 10px 24px #0008;animation:slideIn .5s ease-out both}
+.scoreScr .scard .av{width:64px;height:64px;border-radius:50%;border:3px solid #f7e3a1;background:linear-gradient(#ffe3ec,#bfe6f7);font-size:34px;line-height:60px;text-align:center;flex:none;position:relative}
+.scoreScr .scard .rank{position:absolute;left:-14px;bottom:-10px;background:#f2c94c;color:#6b4e00;border-radius:10px;padding:0 7px;font-size:14px;font-weight:bold;line-height:1.5}
+.scoreScr .scard .nm{font-size:19px}.scoreScr .scard .tot{font-size:34px;font-weight:bold;color:#ffe9a8;line-height:1.15}
+.scoreScr .scard .delta{font-size:17px;font-weight:bold}.scoreScr .up{color:#ffe36e}.scoreScr .down{color:#ff9a9a}
+.scoreScr .pos0{left:50%;bottom:9%;transform:translateX(-50%)}.scoreScr .pos2{left:50%;top:7%;transform:translateX(-50%)}
+.scoreScr .pos1{right:4%;top:40%}.scoreScr .pos3{left:4%;top:40%}
+.scoreScr .stitle{position:absolute;left:4%;top:4%;font-size:26px;font-weight:bold;color:#cfe6f5}
+@media(max-height:500px) and (orientation:landscape){.scoreScr .scard{padding:7px 12px}.scoreScr .scard .av{width:46px;height:46px;line-height:43px;font-size:25px}.scoreScr .scard .tot{font-size:25px}.scoreScr .scard .nm{font-size:16px}.scoreScr .pos0{bottom:6%;left:35%}.scoreScr .pos2{top:4%}}
+@media(max-height:500px) and (orientation:landscape){.resultScr .rhand{max-width:68%}.resultScr .rhand .tile{width:29px;height:41px}.resultScr .ryaku{top:27%;gap:6px}.resultScr .ryaku div{font-size:15px;padding:5px 11px}.resultScr .rscores{left:48%;top:30%;bottom:auto;font-size:14px;line-height:1.5}.resultScr .rname{font-size:18px;padding:6px 18px;bottom:25%}.resultScr .rgirl{height:80dvh;right:5%}.resultScr .rbig{left:34%;bottom:9%}.resultScr .rbtns button{padding:9px 18px;font-size:16px}}
 .modal{position:fixed;inset:0;background:#10203399;z-index:50;display:flex;align-items:center;justify-content:center;padding:14px}
 .panel{background:#fffdf6;width:min(900px,96vw);max-height:92vh;overflow:auto;border-radius:14px;box-shadow:0 12px 40px #0006}
 .panel h2{margin:0;padding:18px;text-align:center;color:#fff;background:linear-gradient(#8fc3ec,#6ea8d8);letter-spacing:4px}
@@ -301,7 +317,7 @@ function startHand(){let pc=G.pc;G.wall=buildWall(G.mode,pc);G.dora=G.mode==='jp
  broadcast();hostStep();}
 function replaceFlowers(i){let h=G.hands[i];for(let k=h.length-1;k>=0;k--)if(h[k]>=100){G.flowers[i].push(h.splice(k,1)[0]);G.flowerReplaced[i]=true;if(G.wall.length){let t=G.wall.pop();h.push(t);G.lastDrawn[i]=t;}}h.sort((a,b)=>a-b);}
 function snapshot(seat){if(!G)return null;let v=JSON.parse(JSON.stringify(G));v.wall=G.wall.length;v.mySeat=seat;
- v.hands=G.hands.map((h,i)=>i===seat?h:h.map(()=>-1));
+ v.hands=G.hands.map((h,i)=>i===seat||(G.result&&G.result.winner===i)?h:h.map(()=>-1));
  if(v.lastDrawn)v.lastDrawn=v.lastDrawn.map((t,i)=>i===seat?t:-1);
  if(v.initialTenpai)v.initialTenpai=v.initialTenpai.map((t,i)=>i===seat?t:false);
  return v;}
@@ -498,15 +514,15 @@ function checkFlowerWin(){if(!G||G.mode!=='tw'||G.result)return false;
  if(seven>=0&&total>=8){let payer=G.flowers.findIndex((f,i)=>i!==seven&&f.length>0);
   finishFlowerWin(seven,payer,'七搶一');return true;}
  return false;}
-function finishFlowerWin(seat,payer,name){let[base,taiP]=G.set.baseTai.split('/').map(Number);
+function finishFlowerWin(seat,payer,name){let before=[...G.scores];let[base,taiP]=G.set.baseTai.split('/').map(Number);
  let cap=G.set.maxTai==='無上限'?99:+G.set.maxTai;let tai=Math.min(8,cap);
  pts=base+tai*taiP;
  if(payer===null||payer<0){G.scores=G.scores.map((s,i)=>i===seat?s+pts*(G.pc-1):s-pts);}
  else{G.scores[seat]+=pts;G.scores[payer]-=pts;}
  let detail=`${name}8台，共 ${tai} 台，${payer===null||payer<0?'三家通賠，每家':'花胡放槍，'}底${base}+${tai}×${taiP}=${pts}`;
- G.result={winner:seat,detail,pts,zimo:true,winTile:-1};G.phase='result';G.msg=G.players[seat].name+' '+name+'！'+detail;}
+ G.result={winner:seat,detail,pts,zimo:true,winTile:-1,deltas:G.scores.map((x,i)=>x-before[i])};G.phase='result';G.msg=G.players[seat].name+' '+name+'！'+detail;}
 
-function finishWin(seat,from){let zimo=seat===from,detail='',pts=0;
+function finishWin(seat,from){let before=[...G.scores];let zimo=seat===from,detail='',pts=0;
  if(G.mode==='jp'){let{han,yaku}=jpHan(seat,zimo);pts=han>=13?32000:han>=11?24000:han>=8?16000:han>=6?12000:han>=5?8000:Math.min(8000,1000*Math.pow(2,han-1));
   if(seat===G.dealer)pts=Math.round(pts*1.5/100)*100;
   if(zimo){let each=Math.ceil(pts/(G.pc-1)/100)*100;G.scores=G.scores.map((s,i)=>i===seat?s+each*(G.pc-1):s-each);}
@@ -531,7 +547,7 @@ function finishWin(seat,from){let zimo=seat===from,detail='',pts=0;
   if(zimo){G.scores=G.scores.map((s,i)=>i===seat?s+pts*(G.pc-1):s-pts);}
   else{G.scores[seat]+=pts;G.scores[from]-=pts;}
   detail=`${parts.join('・')||'基本'}，共 ${tai} 台，底${base}+${tai}×${taiP}=${pts}`;}
- let wt=zimo?G.lastDrawn[seat]:(G.lastDiscard?G.lastDiscard.tile:-1);G.result={winner:seat,detail,pts,zimo,winTile:wt};G.phase='result';G.msg=G.players[seat].name+(zimo?' 自摸！':' 胡牌！')+detail;broadcast();}
+ let wt=zimo?G.lastDrawn[seat]:(G.lastDiscard?G.lastDiscard.tile:-1);G.result={winner:seat,detail,pts,zimo,winTile:wt,deltas:G.scores.map((x,i)=>x-before[i])};G.phase='result';G.msg=G.players[seat].name+(zimo?' 自摸！':' 胡牌！')+detail;broadcast();}
 function finishDraw(){G.result={winner:-1,detail:'流局'};G.phase='result';G.msg='流局，沒人胡牌';broadcast();}
 </script>
 <script>
@@ -550,6 +566,16 @@ function tableHtml(){let v=V,me=v.mySeat,hand=v.hands[me]||[];
   if(w>=0){if(v.mode==='jp'){let m=v.result.detail.match(/共 (\d+) 翻/);let han=m?+m[1]:1;
     big=han>=13?'役滿':han>=11?'三倍滿':han>=8?'倍滿':han>=6?'跳滿':han>=5?'滿貫':han+'翻';}
    else{let m=v.result.detail.match(/共 (\d+) 台/);big=m?m[1]+'台':'胡牌';}}
+  let rkey=v.handNo+'-'+w+'-'+v.result.detail;if(S.resultKey!==rkey){S.resultKey=rkey;S.resultStage='settle';}
+  if(w>=0&&S.resultStage==='scores'){let ranks=[...v.scores].sort((a,b)=>b-a);
+   resultHtml=`<div class="scoreScr"><div class="stitle">◆ ${'東南西北'[Math.floor(v.handNo/v.pc)%4]}${'一二三四'[v.handNo%v.pc]}局</div>
+   ${v.players.map((p,i)=>{let r=rel(i);let d=(v.result.deltas||[])[i]||0;
+    return `<div class="scard pos${v.pc===3?[0,1,3][r]:r}"><div class="av">${['🦊','🐰','🐼','🦉'][i]}<span class="rank">${ranks.indexOf(v.scores[i])+1}位</span></div>
+    <div><div class="nm">${esc(p.name)} <span class="delta ${d>0?'up':d<0?'down':''}">${d>0?'+'+d:d}</span></div><div class="tot">${v.scores[i]}</div></div></div>`;}).join('')}
+   <div class="rbtns" style="position:absolute;right:4%;bottom:4%;display:flex;gap:10px">
+   ${v.handNo+1>=v.totalHands?'<span style="font-size:20px">全部局數打完</span>':`<button onclick="S.resultStage='settle';sendAction({t:'next'})" style="background:linear-gradient(#a8d4f5,#6ea8d8);border:2px solid #fff;border-radius:12px;padding:12px 30px;font-size:19px;color:#173a56">確認・下一局</button>`}
+   <button onclick="leaveRoom()" style="background:linear-gradient(#a8d4f5,#6ea8d8);border:2px solid #fff;border-radius:12px;padding:12px 30px;font-size:19px;color:#173a56">離開房間</button></div></div>`;}
+  else{
   let parts=w>=0?v.result.detail.split('，')[0].split('・').filter(x=>x&&x!=='基本'):[];
   let unit=v.mode==='jp'?'翻':'台';
   resultHtml=`<div class="resultScr">
@@ -561,8 +587,8 @@ function tableHtml(){let v=V,me=v.mySeat,hand=v.hands[me]||[];
    <div class="rbig">${big}</div>
    <svg class="rgirl" viewBox="0 0 300 560"><ellipse cx="150" cy="120" rx="78" ry="92" fill="#e8ecf5"/><circle cx="150" cy="130" r="58" fill="#ffe3d6"/><path d="M92 130 Q90 40 150 38 Q215 42 208 135 Q190 82 150 84 Q112 84 92 130" fill="#dfe6f2"/><circle cx="128" cy="132" r="7" fill="#4a7fb5"/><circle cx="172" cy="132" r="7" fill="#4a7fb5"/><path d="M138 162 Q150 170 162 162" stroke="#c97" fill="none" stroke-width="3"/><path d="M92 210 Q150 185 208 210 L228 390 L72 390Z" fill="#f4f7fb" stroke="#b9c9d4"/><path d="M150 205 L150 390" stroke="#334" stroke-width="5"/><rect x="196" y="360" width="78" height="92" rx="36" fill="#26313d"/><circle cx="232" cy="405" r="18" fill="#57b6e6"/><path d="M105 390 L92 540 M195 390 L210 540" stroke="#ffe3d6" stroke-width="34" stroke-linecap="round"/></svg>
    <div class="rname">${esc(v.players[w].name)}</div>`:''}
-   <div class="rbtns">${v.handNo+1>=v.totalHands?'<span style="font-size:20px">全部局數打完</span>':`<button onclick="sendAction({t:'next'})">確認・下一局</button>`}
-   <button onclick="leaveRoom()">離開房間</button></div></div>`;}
+   <div class="rbtns">${w<0?(v.handNo+1>=v.totalHands?'<span style="font-size:20px">全部局數打完</span>':`<button onclick="sendAction({t:'next'})">確認・下一局</button>`):`<button onclick="S.resultStage='scores';render()">確認</button>`}
+   <button onclick="leaveRoom()">離開房間</button></div></div>`;}}
  return `<div class="table">
  <div class="topbar">${MODES[v.mode].icon}・友人・${v.pc}人${esc(v.set.rounds)}<br>房號 ${roomCode||'單人'}${v.dora!==null&&v.dora!==undefined?'<br>寶牌指示 '+tileName(v.mode,v.dora):''}</div>
  <div class="smallbtns"><button onclick="showGuide()">📖</button><button onclick="showSettings()">⚙️</button><button onclick="if(confirm('確認離開房間？'))leaveRoom()">離開</button></div>
