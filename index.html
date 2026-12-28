@@ -77,8 +77,37 @@
 .actions{right:6px;bottom:138px;max-width:62vw}.actions button{padding:10px 16px;font-size:17px}
 .hintbtn{right:6px;bottom:208px;width:58px;height:58px;font-size:11px;line-height:1.25;padding:2px}
 .below{padding:10px}.chatlog{height:70px}.chatbox input{width:calc(100% - 78px);box-sizing:border-box}}
-@media(max-height:500px) and (min-width:761px){.centerdisc{width:160px;height:160px;top:42%;padding:8px}.centerdisc .left{font-size:30px}.centerdisc .scores{font-size:12px}.seat .av{width:44px;height:44px;line-height:41px;font-size:22px}.hand .tile{width:40px;height:57px}.discards.d0{top:calc(42% + 88px)}.discards.d2{top:92px;max-height:44px}.hintbtn{width:54px;height:54px;bottom:30%}}
+@media(max-height:500px) and (orientation:landscape){
+.table{height:100dvh;min-height:100dvh}
+.topbar{left:6px;top:6px;padding:6px 8px;font-size:12px;line-height:1.35}
+.smallbtns{right:6px;top:6px}.smallbtns button{padding:6px 8px;font-size:13px}
+.msg{left:150px;top:56px;transform:none;font-size:13px;padding:5px 12px;white-space:nowrap}
+.seat{font-size:13px}.seat .av{width:40px;height:40px;line-height:37px;font-size:21px}.seat .nm{padding:2px 8px;white-space:nowrap}.seat .tile.small{width:17px;height:24px}
+.seat.s2{top:2px}.seat.s2 .sc{display:none}.seat.s1{right:6px;top:24%}.seat.s3{left:6px;top:24%}.seat.s0{left:8px;bottom:76px}
+.centerdisc{width:150px;height:138px;top:44%;padding:8px}.centerdisc .round{font-size:14px}.centerdisc .left{font-size:30px}.centerdisc .scores{font-size:11px;margin-top:2px}
+.discards .tile.small{width:21px;height:29px}
+.discards.d2{top:70px;width:46vw;max-height:32px}
+.discards.d0{top:calc(44% + 76px);width:46vw;max-height:64px}
+.discards.d1{right:16%;top:25%;width:76px;max-height:130px}
+.discards.d3{left:16%;top:25%;width:76px;max-height:130px}
+.wall{top:20%}.wall i{height:22px}.wall.l{left:13%}.wall.r{right:13%}
+.hand{left:50%;transform:translateX(-50%);width:auto;flex-wrap:nowrap;bottom:4px;gap:2px;padding:0}
+.hand .tile{width:min(46px,calc((100vw - 36px)/17));height:calc(min(46px,calc((100vw - 36px)/17))*1.42)}
+.actions{right:6px;bottom:74px;max-width:40vw}.actions button{padding:9px 15px;font-size:16px}
+.hintbtn{right:8px;bottom:132px;width:50px;height:50px;font-size:11px;line-height:1.25;padding:2px}
+.melds{bottom:76px}
+.menu{top:24%}.modes{top:70px;gap:10px}.mode b{width:40px;height:50px;line-height:46px}.nick{top:8px}
+.below{padding:10px}.chatlog{height:64px}}
+#rotateTip{display:none}
+@media(max-width:600px) and (orientation:portrait){
+#rotateTip{display:flex;position:fixed;inset:0;z-index:9999;background:linear-gradient(#8fc6e6,#3d749e);color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px}
+#rotateTip .ph{font-size:76px;animation:rot 1.6s ease-in-out infinite}
+#rotateTip h2{margin:0;font-size:28px}#rotateTip p{margin:0;font-size:17px;line-height:1.6}
+#rotateTip button{background:linear-gradient(#fff3c4,#f2c94c);border:2px solid #fff;border-radius:12px;padding:13px 30px;font-size:19px;color:#6b4e00}
+@keyframes rot{0%,30%{transform:rotate(0)}70%,100%{transform:rotate(90deg)}}}
 </style></head><body><div id="app"></div>
+<div id="rotateTip"><div class="ph">📱</div><h2>請把手機轉成橫式</h2><p>麻將手機版只允許橫式版本<br>轉橫之後就可以玩了</p><button onclick="lockLandscape()">轉成橫式</button></div>
+<script>async function lockLandscape(){try{await document.documentElement.requestFullscreen();}catch(e){}try{await screen.orientation.lock('landscape');}catch(e){alert('這支手機不讓網頁自動轉，請把手機橫過來拿。');}}</script>
 <script>
 /*CORE*/
 const MODES={
