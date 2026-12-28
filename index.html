@@ -76,11 +76,11 @@
 .centerdisc .csc.l{left:8px;top:50%;transform:translateY(-50%) rotate(90deg)}.centerdisc .csc.r{right:8px;top:50%;transform:translateY(-50%) rotate(-90deg)}
 .seat{position:absolute;text-align:center;z-index:3}.seat .av{width:72px;height:72px;border-radius:50%;border:3px solid #f7e3a1;background:linear-gradient(#ffe3ec,#bfe6f7);font-size:36px;line-height:68px;margin:auto;box-shadow:0 5px 12px #0006}.seat .nm{background:#1d3550cc;padding:3px 16px;border-radius:4px;margin-top:4px}.seat.turn .av{box-shadow:0 0 0 4px #ffe36e}.seat .wind{display:inline-block;background:#f7e3a1;color:#6b4e00;border:2px solid #d9a92e;border-radius:50%;width:23px;height:23px;line-height:20px;font-weight:bold;margin-left:5px;vertical-align:-4px}
 .seat.s0{left:16%;bottom:24%}.seat.s1{right:3%;top:30%}.seat.s2{left:50%;top:0;transform:translateX(-50%)}.seat.s3{left:3%;top:30%}
-.discards{position:absolute;display:flex;flex-wrap:wrap;gap:3px;justify-content:center;align-content:flex-start;z-index:2}
-.discards.d0{left:50%;top:calc(42% + 92px);transform:translateX(-50%);width:204px;max-height:92px;overflow:hidden;justify-content:flex-start}
-.discards.d2{left:50%;bottom:calc(58% + 92px);transform:translateX(-50%) rotate(180deg);width:204px;max-height:92px;overflow:hidden;justify-content:flex-start}
-.discards.d1{left:calc(50% + 92px);top:42%;transform:translateY(-50%);width:102px;max-height:190px;overflow:hidden;justify-content:flex-start}
-.discards.d3{right:calc(50% + 92px);top:42%;transform:translateY(-50%);width:102px;max-height:190px;overflow:hidden;justify-content:flex-end}
+.discards{position:absolute;display:flex;flex-wrap:wrap;gap:2px;justify-content:flex-start;align-content:flex-start;z-index:2;width:168px}.discards .tile.small{width:26px;height:36px}
+.discards.d0{left:50%;top:calc(42% + 92px);transform:translateX(-50%);max-height:114px;overflow:hidden}
+.discards.d2{left:50%;bottom:calc(58% + 92px);transform:translateX(-50%) rotate(180deg);max-height:114px;overflow:hidden}
+.discards.d1{left:calc(50% + 65px);top:42%;transform:translateY(-50%) rotate(-90deg);max-height:114px;overflow:hidden}
+.discards.d3{left:calc(50% - 233px);top:42%;transform:translateY(-50%) rotate(90deg);max-height:114px;overflow:hidden}
 .discards .tile.last{outline:3px solid #ffe36e}
 .melds{position:absolute;right:2%;bottom:23%;display:flex;gap:6px;z-index:3}
 .hand{position:absolute;left:50%;bottom:2.5%;transform:translateX(-50%);display:flex;gap:3px;z-index:5;max-width:98vw;perspective:700px}.hand .tile{transform:rotateX(10deg);transform-origin:50% 100%}.hand .tile.sel{transform:rotateX(10deg) translateY(-14px)}.hand .drawn{margin-left:20px;display:flex}
@@ -124,11 +124,11 @@
 .seat{font-size:12px}.seat .av{width:34px;height:34px;line-height:31px;font-size:18px}.seat .nm{padding:1px 6px;white-space:nowrap}.seat .wind{width:19px;height:19px;line-height:16px;font-size:12px}.seat .tile.small{width:17px;height:24px}
 .seat.s2{top:2px}.seat.s2 .sc{display:none}.seat.s1{right:6px;top:20%}.seat.s3{left:6px;top:20%}.seat.s0{left:6px;bottom:64px}
 .centerdisc{width:140px;height:140px;top:42%}.centerdisc .ccircle{width:78px;height:78px}.centerdisc .round{font-size:14px}.centerdisc .left{font-size:28px}.centerdisc .cw{font-size:16px;padding:0 5px}.centerdisc .csc{font-size:12px}
-.discards .tile.small{width:19px;height:26px}
-.discards.d2{top:auto;bottom:calc(58% + 76px);width:132px;max-height:58px}
-.discards.d0{top:calc(42% + 76px);width:132px;max-height:58px}
-.discards.d1{left:calc(50% + 76px);right:auto;top:42%;transform:translateY(-50%);width:66px;max-height:132px}
-.discards.d3{right:calc(50% + 76px);left:auto;top:42%;transform:translateY(-50%);width:66px;max-height:132px}
+.discards{width:124px}.discards .tile.small{width:19px;height:26px}
+.discards.d2{top:auto;bottom:calc(58% + 76px);max-height:86px}
+.discards.d0{top:calc(42% + 76px);max-height:86px}
+.discards.d1{left:calc(50% + 57px);right:auto;top:42%;transform:translateY(-50%) rotate(-90deg);max-height:86px}
+.discards.d3{left:calc(50% - 181px);right:auto;top:42%;transform:translateY(-50%) rotate(90deg);max-height:86px}
 .wall{display:none}
 .hand{left:50%;transform:translateX(-50%);width:auto;flex-wrap:nowrap;bottom:4px;gap:2px;padding:0}
 .hand .tile{width:min(43px,calc((100vw - 30px)/17));height:calc(min(43px,calc((100vw - 30px)/17))*1.42)}
