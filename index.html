@@ -206,7 +206,7 @@ function botDiscard(mode,hand,meldCount,hard){let best=null,bs=-1e9;let uniq=[..
 </script>
 <script>
 let S={screen:'cover',mode:'tw',nick:localStorage.getItem('mj-nick')||'',code:'',joinCode:'',sel:null,chat:[],hint:false,
-set:{players:4,rounds:'一圈',time:'5+20秒',baseTai:'100/20',basic:0,winLimit:'無限制',minTai:0,maxTai:'無上限',bot:'簡單',flower:'無花',startPts:25000,needPts:30000}};
+set:{players:4,rounds:'一圈',time:'5+20秒',baseTai:'100/20',basic:1000,winLimit:'無限制',minTai:0,maxTai:'無上限',bot:'簡單',flower:'無花',startPts:25000,needPts:30000}};
 let peer=null,conns={},hostConn=null,isHost=false,mySeat=0,roomCode='',G=null,V=null,readySet=new Set(),lobby=[],restoring=false,leaving=false,joinGen=0,joinTimer=null;
 const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function tileName(mode,t){if(t>=100)return '梅蘭竹菊春夏秋冬'[t-100]+'花';if(mode==='eng')return String.fromCharCode(65+t);if(mode==='text')return TEXTCHARS[t];
