@@ -67,7 +67,7 @@
 .discards.d3{right:calc(50% + 92px);top:42%;transform:translateY(-50%);width:102px;max-height:190px;overflow:hidden;justify-content:flex-end}
 .discards .tile.last{outline:3px solid #ffe36e}
 .melds{position:absolute;right:2%;bottom:23%;display:flex;gap:6px;z-index:3}
-.hand{position:absolute;left:50%;bottom:2.5%;transform:translateX(-50%);display:flex;gap:3px;z-index:5;max-width:98vw;perspective:700px}.hand .tile{transform:rotateX(10deg);transform-origin:50% 100%}.hand .tile.sel{transform:rotateX(10deg) translateY(-14px)}
+.hand{position:absolute;left:50%;bottom:2.5%;transform:translateX(-50%);display:flex;gap:3px;z-index:5;max-width:98vw;perspective:700px}.hand .tile{transform:rotateX(10deg);transform-origin:50% 100%}.hand .tile.sel{transform:rotateX(10deg) translateY(-14px)}.hand .drawn{margin-left:20px;display:flex}
 .tile{width:52px;height:74px;background:linear-gradient(160deg,#fff 55%,#eef3ec);border:2px solid #9fb8ad;border-top:6px solid #2aa79b;border-radius:7px;color:#223;font-size:24px;line-height:1.05;padding:1px;box-shadow:0 5px 0 #1e8a7d,0 8px 0 #14655a,0 12px 14px #0006;position:relative;flex:none}.tile svg{width:100%;height:100%;display:block}
 .tile.small{width:30px;height:42px;font-size:15px;border-top-width:4px;box-shadow:0 3px 0 #1e8a7d,0 5px 0 #14655a,0 8px 9px #0005}.tile.sel{transform:translateY(-14px);outline:3px solid #ffe36e}
 .tile .red{color:#d92323}.tile .green{color:#14804a}.tile .blue{color:#2456a6}.tile .wan{color:#d92323;font-size:28px}
@@ -590,7 +590,9 @@ function tableHtml(){let v=V,me=v.mySeat,hand=v.hands[me]||[];
  ${myTurn&&v.mode==='jp'&&!v.riichi[me]&&v.melds[me].length===0?`<button onclick="alert('選一張牌打出並宣告立直：先點牌再按立直打')">立直</button><button onclick="discardSel(true)">立直打</button>`:''}
  ${myTurn?`<button onclick="discardSel(false)">打牌</button>`:''}
  </div>
- <div class="hand" style="--cols:${hand.length>14?9:7}">${hand.map((t,i)=>tileHtml(v.mode,t,false,myTurn?`S.sel=${i};render()`:null,S.sel===i)).join('')}</div>
+ <div class="hand" style="--cols:${hand.length>14?9:7}">${(()=>{let di=(myTurn&&v.lastDrawn&&v.lastDrawn[me]>=0)?hand.lastIndexOf(v.lastDrawn[me]):-1;
+  let order=hand.map((t,i)=>i).filter(i=>i!==di);if(di>=0)order.push(di);
+  return order.map(i=>di>=0&&i===di?`<span class="drawn">${tileHtml(v.mode,hand[i],false,myTurn?`S.sel=${i};render()`:null,S.sel===i)}</span>`:tileHtml(v.mode,hand[i],false,myTurn?`S.sel=${i};render()`:null,S.sel===i)).join('');})()}</div>
  ${resultHtml}</div>`;}
 function discardSel(riichi){let hand=V.hands[V.mySeat];if(S.sel===null||hand[S.sel]===undefined){alert('先點一張手牌');return;}
  if(V.declared&&V.declared[V.mySeat]&&!V.declarePending[V.mySeat]&&hand[S.sel]!==V.lastDrawn[V.mySeat]){alert('叫聽後不能換牌，只能打摸到的牌');return;}
